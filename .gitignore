@@ -1,0 +1,32 @@
+# ===== Build output =====
+target/
+dist/
+*.class
+*.jar
+*.war
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# ===== Node =====
+node_modules/
+npm-debug.log*
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Env =====
+.env
+.env.local
+.env.*.local
+
+# ===== Temp =====
+test-screenshots/
+*.log
+logs/

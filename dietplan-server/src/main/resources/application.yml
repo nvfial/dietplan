@@ -1,0 +1,62 @@
+server:
+  port: 8088
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: dietplan-server
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dietplan?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: 123456
+
+  # Redis (可选，未安装时注释掉)
+  #data:
+  #  redis:
+  #    host: localhost
+  #    port: 6379
+  #    password:
+  #    timeout: 3000ms
+  #    lettuce:
+  #      pool:
+  #        max-active: 8
+  #        max-idle: 8
+  #        min-idle: 0
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.dietplan.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 饮食规划业务配置
+diet:
+  # 钠校正系数：罐头冲洗浸泡后保留比例
+  sodium-correction-factor: 0.45
+  # 每日钠摄入上限(mg)，严重级别
+  sodium-critical-threshold: 2500
+  # 每日钠摄入警告(mg)
+  sodium-warn-threshold: 2000
+  # 蛋白质每日最低达标率
+  protein-min-rate: 0.80
+  # 主食轮换 - 最大连续同主食天数
+  max-consecutive-staple: 2
+  # 每周各主食目标天数
+  staple-weekly-target:
+    rice: 2
+    bread: 2
+    chickpea: 3
+
+logging:
+  level:
+    com.dietplan: debug
